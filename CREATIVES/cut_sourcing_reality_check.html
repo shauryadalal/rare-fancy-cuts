@@ -1,0 +1,121 @@
+
+<style>
+.src-grid { display: flex; flex-direction: column; gap: 10px; padding: 1rem 0; }
+.src-row { display: flex; align-items: stretch; gap: 10px; }
+.tier-label { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-size: 11px; font-weight: 500; padding: 8px 6px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; min-width: 28px; white-space: nowrap; }
+.t1 { background: #E1F5EE; color: #085041; }
+.t2 { background: #FAEEDA; color: #633806; }
+.t3 { background: #FCEBEB; color: #501313; }
+.cuts-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.cut-item { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; }
+.cut-item.blocked { opacity: 0.6; }
+.cut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.dot-go { background: #1D9E75; }
+.dot-warn { background: #EF9F27; }
+.dot-stop { background: #E24B4A; }
+.cut-info { flex: 1; }
+.cut-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+.cut-note { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px; line-height: 1.5; }
+.cut-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+.tag-india { background: #EEEDFE; color: #3C3489; }
+.tag-europe { background: #E1F5EE; color: #0F6E56; }
+.tag-ring { background: #E6F1FB; color: #0C447C; }
+.tag-pendant { background: #FAEEDA; color: #633806; }
+.tag-studs { background: #EAF3DE; color: #27500A; }
+.tag-warn { background: #FAEEDA; color: #854F0B; }
+.tag-block { background: #FCEBEB; color: #A32D2D; }
+</style>
+<div class="src-grid">
+
+  <div class="src-row">
+    <div class="tier-label t1">Tier 1 — Ready stock</div>
+    <div class="cuts-col">
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Old Mine Cushion / Antique Cushion</p>
+          <p class="cut-note">Most available antique cut in lab-grown. Multiple IGI-certified suppliers. Surat-based cutters stock this. Taylor Swift moment = peak cultural demand right now.</p>
+          <div class="cut-tags"><span class="tag tag-europe">European</span><span class="tag tag-ring">Rings</span><span class="tag tag-studs">Studs</span><span class="tag tag-pendant">Pendant</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Old European Cut (OEC)</p>
+          <p class="cut-note">Predecessor to the modern round brilliant. Widely available, IGI-certifiable. Round shape makes it the most versatile antique cut across all three product types.</p>
+          <div class="cut-tags"><span class="tag tag-europe">European</span><span class="tag tag-ring">Rings</span><span class="tag tag-studs">Studs</span><span class="tag tag-pendant">Pendant</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Portuguese cut</p>
+          <p class="cut-note">Available at Ouros, Stienhardt, Cheriva, and others. 161-facet flower/firework pattern visible from above — the overhead shot of this cut is unlike any other diamond on Instagram.</p>
+          <div class="cut-tags"><span class="tag tag-europe">European</span><span class="tag tag-ring">Rings</span><span class="tag tag-pendant">Pendant</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Portrait cut / Lasque</p>
+          <p class="cut-note">Ouros Jewels stocks these in emerald, hexagon, octagon variants. Flat, window-like, almost transparent. Best design play: set over coloured enamel or engraved gold — the stone becomes a lens.</p>
+          <div class="cut-tags"><span class="tag tag-india">Indian origin</span><span class="tag tag-ring">Rings</span><span class="tag tag-pendant">Pendant</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Briolette</p>
+          <p class="cut-note">Available from Ouros, Etsy Surat sellers, Labrilliante. 360-degree faceting, teardrop shape. No flat base — cannot be bezel or prong set as a ring. Pendant and earring drop only, but those are extraordinary on camera.</p>
+          <div class="cut-tags"><span class="tag tag-india">Indian origin</span><span class="tag tag-pendant">Pendant only</span><span class="tag tag-studs">Drops</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Moval / Old Mine Moval</p>
+          <p class="cut-note">Do Amore and Ouros stock this explicitly as "Old Mine Moval." Marquise × oval hybrid, antique faceting. Finger-elongating, elegant. Quieter story than others but strong aesthetically.</p>
+          <div class="cut-tags"><span class="tag tag-europe">European hybrid</span><span class="tag tag-ring">Rings</span><span class="tag tag-pendant">Pendant</span></div>
+        </div>
+      </div>
+      <div class="cut-item">
+        <div class="cut-dot dot-go"></div>
+        <div class="cut-info">
+          <p class="cut-name">Rose cut</p>
+          <p class="cut-note">Widely available. Dome top, flat base, fewer facets — glows softly rather than flashing. Mughal courts adopted this heavily, giving it a partial Indian chapter claim. Sits low on the finger, very photogenic in yellow gold.</p>
+          <div class="cut-tags"><span class="tag tag-india">Mughal-adopted</span><span class="tag tag-europe">European origin</span><span class="tag tag-ring">Rings</span><span class="tag tag-studs">Studs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="src-row">
+    <div class="tier-label t2">Tier 2 — Custom only</div>
+    <div class="cuts-col">
+      <div class="cut-item">
+        <div class="cut-dot dot-warn"></div>
+        <div class="cut-info">
+          <p class="cut-name">Mughal cut (recreated)</p>
+          <p class="cut-note">No commercial lab-grown supply. Would require commissioning a custom cutter with historical research. Extraordinary story, no off-the-shelf path. Phase 3+ only if you develop a cutter relationship.</p>
+          <div class="cut-tags"><span class="tag tag-india">Indian origin</span><span class="tag tag-warn">Custom commission only</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="src-row">
+    <div class="tier-label t3">Tier 3 — Blocked</div>
+    <div class="cuts-col">
+      <div class="cut-item blocked">
+        <div class="cut-dot dot-stop"></div>
+        <div class="cut-info">
+          <p class="cut-name">Ashoka cut</p>
+          <p class="cut-note">US-trademarked and patented by William Goldberg since 1999. Only WG-certified stones can legally be called "Ashoka." Cannot be sourced, named, or marketed. Drop entirely.</p>
+          <div class="cut-tags"><span class="tag tag-block">Trademark violation</span><span class="tag tag-block">Remove from plans</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

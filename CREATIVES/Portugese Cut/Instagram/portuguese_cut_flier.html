@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Portuguese Cut — Flier</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;700;800;900&family=Josefin+Sans:wght@100;200;300;400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-primary: #091C2A;
+    --bg-secondary: #0D0B08;
+    --text-primary: #E8D0A7;
+    --text-secondary: #8a7858;
+    --accent: #B8922A;
+    --accent-light: #C9A44E;
+    --border: #3A2E29;
+    --border-light: rgba(185,146,42,0.18);
+    --rose-fog: #E1C2B3;
+    --hampton: #E8D0A7;
+  }
+
+  .light-mode {
+    --bg-primary: #F5F0E8;
+    --bg-secondary: #FAF7F0;
+    --text-primary: #2C1810;
+    --text-secondary: #5A4A3A;
+    --accent: #8B6B3D;
+    --accent-light: #A0784A;
+    --border: #D4C4A8;
+    --border-light: rgba(139,107,61,0.22);
+  }
+
+  body {
+    background: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Josefin Sans', sans-serif;
+    transition: background 0.3s ease;
+  }
+
+  .mode-toggle {
+    position: fixed; top: 20px; right: 20px;
+    background: var(--accent); color: var(--bg-primary);
+    border: none; padding: 10px 18px; border-radius: 50px;
+    cursor: pointer; font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: all 0.3s ease; z-index: 1000;
+  }
+  .mode-toggle:hover { background: var(--accent-light); transform: scale(1.05); }
+
+  .flier {
+    width: 680px;
+    min-height: 980px;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  /* Double border frame */
+  .flier::before {
+    content: '';
+    position: absolute; inset: 10px;
+    border: 1px solid var(--accent);
+    pointer-events: none; z-index: 10;
+    box-shadow: inset 0 0 80px rgba(185,146,42,0.03);
+  }
+  .flier::after {
+    content: '';
+    position: absolute; inset: 16px;
+    border: 1px solid var(--border-light);
+    pointer-events: none; z-index: 10;
+  }
+
+  /* Background Portuguese Cut schematic */
+  .bg-art {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.038; pointer-events: none;
+  }
+
+  /* Corner ornaments */
+  .corner { position: absolute; width: 46px; height: 46px; z-index: 11; }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 3px; left: 3px; }
+  .corner-tr { top: 3px; right: 3px; transform: scaleX(-1); }
+  .corner-bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+  .corner-br { bottom: 3px; right: 3px; transform: scale(-1); }
+
+  .content {
+    position: relative; z-index: 5;
+    padding: 54px 68px 50px;
+    display: flex; flex-direction: column;
+    min-height: 980px;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8.5px; font-weight: 300;
+    letter-spacing: 0.6em; color: var(--accent);
+    text-transform: uppercase; text-align: center;
+    margin-bottom: 26px;
+  }
+
+  /* Dividers */
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 34px;
+  }
+  .divider .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+  .divider .dot { width: 5px; height: 5px; background: var(--accent); transform: rotate(45deg); flex-shrink: 0; }
+  .divider-thin { margin-bottom: 22px; opacity: 0.6; }
+
+  /* Gem photo */
+  .gem-center {
+    display: flex; justify-content: center;
+    margin-bottom: 32px;
+  }
+  .gem-photo-wrap {
+    position: relative;
+    width: 228px; height: 228px;
+  }
+  .gem-photo {
+    width: 228px; height: 228px;
+    object-fit: cover; border-radius: 50%; display: block;
+    filter: contrast(1.1) saturate(0.88) brightness(1.04);
+  }
+  .gem-photo-wrap::before {
+    content: '';
+    position: absolute; inset: -10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 60px rgba(185,146,42,0.22), 0 0 120px rgba(185,146,42,0.07);
+    z-index: 1;
+  }
+  .gem-photo-wrap::after {
+    content: '';
+    position: absolute; inset: -18px;
+    border-radius: 50%;
+    border: 0.5px solid var(--border-light);
+    z-index: 1;
+  }
+  /* Tick ring SVG overlay */
+  .gem-ticks {
+    position: absolute; inset: -18px; z-index: 2; pointer-events: none;
+  }
+
+  /* Headline */
+  .headline { text-align: center; margin-bottom: 10px; }
+  .headline .the {
+    font-family: 'Parisienne', cursive;
+    font-size: 50px; color: var(--accent);
+    display: block; margin-bottom: 0px; line-height: 1.15;
+  }
+  .headline h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 70px; font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.14em; line-height: 0.85;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 60px rgba(185,146,42,0.06);
+  }
+  .headline .cut {
+    font-family: 'Cinzel', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--accent-light);
+    letter-spacing: 0.65em;
+    display: block; margin-top: 16px;
+  }
+
+  .tagline {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 17px;
+    color: var(--text-secondary); letter-spacing: 0.04em;
+    margin: 20px 0 30px;
+  }
+
+  /* Stats */
+  .stats-row {
+    display: flex; justify-content: center;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    padding: 20px 0; margin-bottom: 36px;
+  }
+  .stat { flex: 1; text-align: center; padding: 0 16px; position: relative; }
+  .stat + .stat::before {
+    content: ''; position: absolute;
+    left: 0; top: 10%; height: 80%; width: 1px;
+    background: var(--border-light);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--accent-light); line-height: 1;
+    display: block; margin-bottom: 5px;
+  }
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8px; letter-spacing: 0.38em;
+    color: var(--text-secondary); text-transform: uppercase; font-weight: 300;
+  }
+
+  /* Body sections */
+  .section { margin-bottom: 30px; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8px; letter-spacing: 0.58em;
+    color: var(--accent); text-transform: uppercase; font-weight: 400;
+    margin-bottom: 13px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
+
+  .body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-weight: 400;
+    color: var(--text-secondary); line-height: 1.85; letter-spacing: 0.02em;
+  }
+  .body-text em { color: var(--accent-light); font-style: normal; font-weight: 600; }
+
+  /* Quote */
+  .quote {
+    padding: 18px 28px; border-left: 2px solid var(--accent);
+    margin-bottom: 30px; position: relative;
+  }
+  .quote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif; font-size: 72px;
+    color: rgba(185,146,42,0.1); line-height: 1;
+    position: absolute; top: -4px; left: 14px;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 19px;
+    color: var(--text-secondary); line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .quote-attr {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 8px; letter-spacing: 0.38em;
+    color: var(--border); margin-top: 10px;
+    display: block; text-transform: uppercase;
+  }
+
+  /* Three pillars */
+  .pillars {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px; margin-bottom: 30px;
+  }
+  .pillar {
+    padding: 22px 16px 18px;
+    border: 1px solid var(--border-light);
+    text-align: center; position: relative;
+    transition: border-color 0.3s;
+  }
+  .pillar:hover { border-color: rgba(201,164,78,0.4); }
+  .pillar-glyph {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700;
+    color: var(--accent-light); line-height: 1;
+    margin-bottom: 10px; display: block;
+  }
+  .pillar-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8.5px; letter-spacing: 0.3em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 8px; display: block; font-weight: 500;
+  }
+  .pillar-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 14px;
+    color: var(--text-secondary); line-height: 1.55;
+  }
+
+  /* Lab points */
+  .lab-points {
+    display: flex; gap: 24px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .lab-point {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8.5px; letter-spacing: 0.32em;
+    color: var(--text-secondary); text-transform: uppercase; font-weight: 300;
+  }
+  .lab-point::before { content: '✦'; color: var(--accent); font-size: 7px; }
+
+  /* Footer */
+  .footer-area {
+    margin-top: auto; padding-top: 22px;
+    border-top: 1px solid var(--border-light);
+    display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; letter-spacing: 0.32em; color: var(--accent);
+  }
+  .brand span {
+    display: block;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 8px; letter-spacing: 0.42em;
+    color: var(--text-secondary); margin-top: 4px; text-transform: uppercase;
+  }
+  .footer-symbol { width: 52px; height: 52px; opacity: 0.75; }
+  .cta { text-align: right; }
+  .cta-label {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 14px; color: var(--text-secondary);
+    display: block; margin-bottom: 7px;
+  }
+  .cta-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 8.5px; letter-spacing: 0.42em;
+    color: var(--accent-light); text-transform: uppercase;
+    padding: 7px 16px; border: 1px solid rgba(201,164,78,0.4); font-weight: 400;
+  }
+
+  /* Sparkle animations */
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  .sparkle { animation: sparkle 2.8s ease-in-out infinite; }
+  .sparkle + .sparkle { animation-delay: 0.9s; }
+  .sparkle + .sparkle + .sparkle { animation-delay: 1.8s; }
+
+  @keyframes ptShimmer { 0%,100%{opacity:0} 50%{opacity:0.85} }
+  .pt-spark { animation: ptShimmer 3s ease-in-out infinite; }
+  .pt-spark + .pt-spark { animation-delay: 1s; }
+  .pt-spark + .pt-spark + .pt-spark { animation-delay: 2s; }
+
+  /* Rotated editorial side text */
+  .side-text {
+    position: absolute; right: 28px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 7px; font-weight: 200; letter-spacing: 0.55em;
+    color: rgba(185,146,42,0.25); text-transform: uppercase;
+    white-space: nowrap; z-index: 12; pointer-events: none;
+    user-select: none;
+  }
+  /* Rose Fog quote accent */
+  .quote { border-left-color: var(--rose-fog, #E1C2B3); opacity: 0.9; }
+  .quote-text { color: #BEB3A3; }
+</style>
+</head>
+<body>
+<button class="mode-toggle" onclick="toggleMode()">Light Mode</button>
+
+<div class="flier">
+
+  <!-- Background Portuguese Cut face-up schematic -->
+  <svg class="bg-art" viewBox="0 0 680 980" xmlns="http://www.w3.org/2000/svg">
+    <!-- Outer girdle circle, center (340,430), r=310 -->
+    <circle cx="340" cy="430" r="310" fill="none" stroke="#C9A44E" stroke-width="1.2"/>
+    <!-- Outer ring octagon r=248 -->
+    <polygon points="569,334 569,526 434,661 246,661 111,526 111,334 246,199 434,199" fill="none" stroke="#C9A44E" stroke-width="0.7"/>
+    <!-- Middle ring octagon r=185 -->
+    <polygon points="511,359 511,501 471,591 209,591 169,501 169,359 209,269 471,269" fill="none" stroke="#C9A44E" stroke-width="0.5"/>
+    <!-- Table octagon r=80 -->
+    <polygon points="414,399 414,461 371,504 309,504 266,461 266,399 309,356 371,356" fill="none" stroke="#C9A44E" stroke-width="0.7"/>
+    <!-- Star radials: table vertices to girdle -->
+    <line x1="414" y1="399" x2="625" y2="311" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="414" y1="461" x2="625" y2="549" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="371" y1="504" x2="459" y2="730" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="309" y1="504" x2="221" y2="730" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="266" y1="461" x2="55" y2="549" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="266" y1="399" x2="55" y2="311" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="309" y1="356" x2="221" y2="130" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="371" y1="356" x2="459" y2="130" stroke="#C9A44E" stroke-width="0.4"/>
+    <!-- Cardinal radials: table midpoints to girdle -->
+    <line x1="414" y1="430" x2="650" y2="430" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="392" y1="482" x2="560" y2="650" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="340" y1="504" x2="340" y2="740" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="288" y1="482" x2="120" y2="650" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="266" y1="430" x2="30" y2="430" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="288" y1="378" x2="120" y2="210" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="340" y1="356" x2="340" y2="120" stroke="#C9A44E" stroke-width="0.4"/>
+    <line x1="392" y1="378" x2="560" y2="210" stroke="#C9A44E" stroke-width="0.4"/>
+    <!-- Corner triangle accents -->
+    <polygon points="0,0 90,0 0,90" fill="none" stroke="#C9A44E" stroke-width="0.4"/>
+    <polygon points="680,0 590,0 680,90" fill="none" stroke="#C9A44E" stroke-width="0.4"/>
+    <polygon points="0,980 90,980 0,890" fill="none" stroke="#C9A44E" stroke-width="0.4"/>
+    <polygon points="680,980 590,980 680,890" fill="none" stroke="#C9A44E" stroke-width="0.4"/>
+    <!-- Culet -->
+    <circle cx="340" cy="430" r="8" fill="none" stroke="#C9A44E" stroke-width="0.5"/>
+    <circle cx="340" cy="430" r="3" fill="#C9A44E" opacity="0.4"/>
+  </svg>
+
+  <!-- Corner ornaments -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="3" y1="3" x2="26" y2="3" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="3" y2="26" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="24" y2="24" stroke="#7a6030" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="3" cy="3" r="2.5" fill="#C9A44E" opacity="0.9"/>
+      <circle cx="26" cy="3" r="1" fill="#C9A44E" opacity="0.4"/>
+      <circle cx="3" cy="26" r="1" fill="#C9A44E" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="3" y1="3" x2="26" y2="3" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="3" y2="26" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="24" y2="24" stroke="#7a6030" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="3" cy="3" r="2.5" fill="#C9A44E" opacity="0.9"/>
+      <circle cx="26" cy="3" r="1" fill="#C9A44E" opacity="0.4"/>
+      <circle cx="3" cy="26" r="1" fill="#C9A44E" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="3" y1="3" x2="26" y2="3" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="3" y2="26" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="24" y2="24" stroke="#7a6030" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="3" cy="3" r="2.5" fill="#C9A44E" opacity="0.9"/>
+      <circle cx="26" cy="3" r="1" fill="#C9A44E" opacity="0.4"/>
+      <circle cx="3" cy="26" r="1" fill="#C9A44E" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="3" y1="3" x2="26" y2="3" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="3" y2="26" stroke="#C9A44E" stroke-width="1.3"/>
+      <line x1="3" y1="3" x2="24" y2="24" stroke="#7a6030" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="3" cy="3" r="2.5" fill="#C9A44E" opacity="0.9"/>
+      <circle cx="26" cy="3" r="1" fill="#C9A44E" opacity="0.4"/>
+      <circle cx="3" cy="26" r="1" fill="#C9A44E" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- Rotated editorial side text (right edge) -->
+  <div class="side-text">Portuguese &nbsp;·&nbsp; Cut &nbsp;·&nbsp; 1700s &nbsp;·&nbsp; Lab-Grown &nbsp;·&nbsp; Rare Fancy Cuts</div>
+
+  <div class="content">
+
+    <div class="eyebrow">Lab-Grown Fine Jewellery &nbsp;·&nbsp; Rare Fancy Cuts</div>
+
+    <div class="divider">
+      <div class="line"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Gem Photo (replaces SVG gem illustration) -->
+    <div class="gem-center">
+      <div class="gem-photo-wrap">
+        <img src="portu image.avif" class="gem-photo" alt="Portuguese Cut Diamond">
+        <!-- Tick marks SVG overlay -->
+        <svg class="gem-ticks" viewBox="0 0 264 264" xmlns="http://www.w3.org/2000/svg">
+          <!-- 16 tick marks at every 22.5° on outer ring -->
+          <g stroke="#C9A44E" stroke-width="1" opacity="0.6">
+            <line x1="132" y1="6" x2="132" y2="16"/>
+            <line x1="186" y1="14" x2="183" y2="23"/>
+            <line x1="230" y1="34" x2="224" y2="42"/>
+            <line x1="258" y1="72" x2="250" y2="77"/>
+            <line x1="258" y1="132" x2="248" y2="132"/>
+            <line x1="250" y1="186" x2="241" y2="183"/>
+            <line x1="230" y1="230" x2="222" y2="222"/>
+            <line x1="186" y1="250" x2="183" y2="241"/>
+            <line x1="132" y1="258" x2="132" y2="248"/>
+            <line x1="78" y1="250" x2="81" y2="241"/>
+            <line x1="34" y1="230" x2="42" y2="222"/>
+            <line x1="6" y1="186" x2="14" y2="183"/>
+            <line x1="6" y1="132" x2="16" y2="132"/>
+            <line x1="14" y1="78" x2="23" y2="81"/>
+            <line x1="34" y1="34" x2="42" y2="42"/>
+            <line x1="78" y1="14" x2="81" y2="23"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <div class="headline">
+      <span class="the">the</span>
+      <h1>PORTUGUESE</h1>
+      <span class="cut">C&nbsp;&nbsp;U&nbsp;&nbsp;T</span>
+    </div>
+
+    <p class="tagline">18th-century artistry &nbsp;·&nbsp; 21st-century conscience</p>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-number">161+</span>
+        <span class="stat-label">Facets</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">3×</span>
+        <span class="stat-label">A Round Brilliant</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">1700s</span>
+        <span class="stat-label">Origin</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Fire</span>
+      </div>
+    </div>
+
+    <!-- Heritage -->
+    <div class="section">
+      <div class="section-label">Heritage</div>
+      <p class="body-text">
+        Born in the courts of <em>18th-century Portugal</em>, each facet placed by hand on the Jam Peg machine. Reserved for <em>Golconda diamonds</em> — never meant for common stones.
+      </p>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote">
+      <p class="quote-text">The most facet-dense round cut ever devised — engineered to trap light and release it in a cascade of fire no other cut can replicate.</p>
+      <span class="quote-attr">— The Anatomy of the Portuguese Cut</span>
+    </div>
+
+    <!-- Three pillars -->
+    <div class="section">
+      <div class="section-label">The Architecture</div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-glyph">161</span>
+        <span class="pillar-title">Deep Pavilion</span>
+        <p class="pillar-text">Light travels multiple planes before returning to the eye</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-glyph" style="font-size:30px;">↑</span>
+        <span class="pillar-title">Raised Crown</span>
+        <p class="pillar-text">Regal dome — unmistakably vintage, unmistakably rare</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-glyph">∞</span>
+        <span class="pillar-title">Unmatched Fire</span>
+        <p class="pillar-text">Brilliance, fire, and scintillation — all three maximised at once</p>
+      </div>
+    </div>
+
+    <!-- Lab grown -->
+    <div class="section">
+      <div class="section-label">Lab-Grown · Ethically Grown</div>
+      <p class="body-text">Atom-perfect. <em>Identical hardness, fire, and brilliance</em> to mined — grown, not extracted.</p>
+      <div class="lab-points">
+        <div class="lab-point">GIA Certified</div>
+        <div class="lab-point">Hand-Inspected</div>
+        <div class="lab-point">Zero Extraction</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-area">
+      <div class="brand">
+        YOUR BRAND
+        <span>Lab-Grown Fine Jewellery</span>
+      </div>
+
+      <!-- Portuguese Cut Symbol (face-up facet map) -->
+      <svg class="footer-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#F0D890" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#B8922A" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="url(#fGlow)"/>
+        <!-- Outer girdle -->
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#B8922A" stroke-width="0.8"/>
+        <!-- Outer octagon r=35 -->
+        <polygon points="82,37 82,63 63,82 37,82 18,63 18,37 37,18 63,18" fill="none" stroke="#C9A44E" stroke-width="0.6"/>
+        <!-- Middle octagon r=26 -->
+        <polygon points="74,40 74,60 60,74 40,74 26,60 26,40 40,26 60,26" fill="none" stroke="#C9A44E" stroke-width="0.5"/>
+        <!-- Table r=17 -->
+        <polygon points="66,44 66,56 57,66 44,66 34,56 34,44 44,34 56,34" fill="none" stroke="#C9A44E" stroke-width="0.75"/>
+        <!-- Inner detail r=8 -->
+        <polygon points="57,47 57,53 53,57 47,57 43,53 43,47 47,43 53,43" fill="none" stroke="#9a7830" stroke-width="0.4" opacity="0.6"/>
+        <!-- Star radials: table vertices to girdle -->
+        <line x1="66" y1="44" x2="91" y2="33" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="66" y1="56" x2="91" y2="67" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="57" y1="66" x2="67" y2="91" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="44" y1="66" x2="33" y2="91" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="34" y1="56" x2="9" y2="67" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="34" y1="44" x2="9" y2="33" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="44" y1="34" x2="33" y2="9" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="56" y1="34" x2="67" y2="9" stroke="#C9A44E" stroke-width="0.5"/>
+        <!-- Cardinal radials: table midpoints to girdle -->
+        <line x1="66" y1="50" x2="94" y2="50" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="61" y1="61" x2="81" y2="81" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="50" y1="66" x2="50" y2="94" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="39" y1="61" x2="19" y2="81" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="34" y1="50" x2="6" y2="50" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="39" y1="39" x2="19" y2="19" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="50" y1="34" x2="50" y2="6" stroke="#C9A44E" stroke-width="0.5"/>
+        <line x1="61" y1="39" x2="81" y2="19" stroke="#C9A44E" stroke-width="0.5"/>
+        <!-- Table→Ring1 facet lines (16) -->
+        <line x1="66" y1="50" x2="74" y2="40" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="66" y1="50" x2="74" y2="60" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="61" y1="61" x2="74" y2="60" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="61" y1="61" x2="60" y2="74" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="50" y1="66" x2="60" y2="74" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="50" y1="66" x2="40" y2="74" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="39" y1="61" x2="40" y2="74" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="39" y1="61" x2="26" y2="60" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="34" y1="50" x2="26" y2="60" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="34" y1="50" x2="26" y2="40" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="39" y1="39" x2="26" y2="40" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="39" y1="39" x2="40" y2="26" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="50" y1="34" x2="40" y2="26" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="50" y1="34" x2="60" y2="26" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="61" y1="39" x2="60" y2="26" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <line x1="61" y1="39" x2="74" y2="40" stroke="#9a7830" stroke-width="0.4" opacity="0.8"/>
+        <!-- Ring1→Ring2 facet lines (16) -->
+        <line x1="74" y1="50" x2="82" y2="37" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="74" y1="50" x2="82" y2="63" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="67" y1="67" x2="82" y2="63" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="67" y1="67" x2="63" y2="82" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="50" y1="74" x2="63" y2="82" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="50" y1="74" x2="37" y2="82" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="33" y1="67" x2="37" y2="82" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="33" y1="67" x2="18" y2="63" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="26" y1="50" x2="18" y2="63" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="26" y1="50" x2="18" y2="37" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="33" y1="33" x2="18" y2="37" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="33" y1="33" x2="37" y2="18" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="50" y1="26" x2="37" y2="18" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="50" y1="26" x2="63" y2="18" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="67" y1="33" x2="63" y2="18" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <line x1="67" y1="33" x2="82" y2="37" stroke="#7a6030" stroke-width="0.35" opacity="0.7"/>
+        <!-- Ring2→Outer facet lines (16) -->
+        <line x1="82" y1="50" x2="91" y2="33" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="82" y1="50" x2="91" y2="67" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="73" y1="73" x2="91" y2="67" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="73" y1="73" x2="67" y2="91" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="50" y1="82" x2="67" y2="91" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="50" y1="82" x2="33" y2="91" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="27" y1="73" x2="33" y2="91" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="27" y1="73" x2="9" y2="67" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="18" y1="50" x2="9" y2="67" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="18" y1="50" x2="9" y2="33" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="27" y1="27" x2="9" y2="33" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="27" y1="27" x2="33" y2="9" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="50" y1="18" x2="33" y2="9" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="50" y1="18" x2="67" y2="9" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="73" y1="27" x2="67" y2="9" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <line x1="73" y1="27" x2="91" y2="33" stroke="#5a4820" stroke-width="0.3" opacity="0.6"/>
+        <!-- Center culet -->
+        <circle cx="50" cy="50" r="2.5" fill="#C9A44E" opacity="0.65"/>
+        <circle cx="50" cy="50" r="1.3" fill="#F0D890" opacity="0.9"/>
+        <circle cx="50" cy="50" r="0.6" fill="#FFFFFF" opacity="0.95"/>
+        <!-- Sparkles -->
+        <g class="pt-spark">
+          <polygon points="85,32 86,35 89,36 86,37 85,40 84,37 81,36 84,35" fill="#F0D890" opacity="0.85"/>
+        </g>
+        <g class="pt-spark">
+          <polygon points="17,68 18,70 20,71 18,72 17,74 16,72 14,71 16,70" fill="#E8D5A0" opacity="0.75"/>
+        </g>
+        <g class="pt-spark">
+          <polygon points="75,15 76,17 78,18 76,19 75,21 74,19 72,18 74,17" fill="#C9A44E" opacity="0.8"/>
+        </g>
+      </svg>
+
+      <div class="cta">
+        <span class="cta-label">Available to commission</span>
+        <span class="cta-btn">Enquire Now</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle('light-mode');
+    const toggle = document.querySelector('.mode-toggle');
+    toggle.textContent = document.body.classList.contains('light-mode') ? 'Dark Mode' : 'Light Mode';
+  }
+</script>
+</body>
+</html>
