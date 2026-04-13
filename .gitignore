@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Windows
+ehthumbs.db
+ehthumbs_vista.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if any tooling added later)
+node_modules/
+npm-debug.log*
+
+# Python (if any scripts added later)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Sensitive / private files
+# Uncomment below if you ever want to exclude supplier quotes from version control
+# Quotations/
