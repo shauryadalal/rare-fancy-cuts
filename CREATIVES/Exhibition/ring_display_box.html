@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rare Fancy Cuts — Exhibition Display</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700;800&family=Josefin+Sans:wght@200;300;400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:           #070F17;
+  --bg-slot:      #0A1520;
+  --bg-slot-h:    #0D1B2A;
+  --text:         #E8D0A7;
+  --text-dim:     #7a6845;
+  --gold:         #B8922A;
+  --gold-lt:      #C9A44E;
+  --gold-faint:   rgba(184,146,42,0.15);
+  --gold-glow:    rgba(184,146,42,0.35);
+  --border:       rgba(184,146,42,0.18);
+  --border-slot:  rgba(184,146,42,0.22);
+}
+
+.light-mode {
+  --bg:           #F0EAE0;
+  --bg-slot:      #FAF6EF;
+  --bg-slot-h:    #F5EFE4;
+  --text:         #2C1810;
+  --text-dim:     #7A6040;
+  --gold:         #8B6B3D;
+  --gold-lt:      #A0784A;
+  --gold-faint:   rgba(139,107,61,0.12);
+  --gold-glow:    rgba(139,107,61,0.28);
+  --border:       rgba(139,107,61,0.2);
+  --border-slot:  rgba(139,107,61,0.25);
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: 'Josefin Sans', sans-serif;
+  transition: background 0.3s;
+}
+
+/* ── Mode toggle ── */
+.toggle {
+  position: fixed; top: 18px; right: 18px;
+  background: var(--gold); color: var(--bg);
+  border: none; padding: 8px 16px; border-radius: 50px;
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s; z-index: 100;
+}
+.toggle:hover { background: var(--gold-lt); transform: scale(1.04); }
+
+/* ── Outer box ── */
+.box {
+  width: 1200px;
+  background: var(--bg-slot);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s;
+}
+
+/* double frame */
+.box::before {
+  content: '';
+  position: absolute; inset: 8px;
+  border: 1px solid var(--gold);
+  pointer-events: none; z-index: 10;
+  box-shadow: inset 0 0 60px rgba(184,146,42,0.03);
+}
+.box::after {
+  content: '';
+  position: absolute; inset: 14px;
+  border: 1px solid var(--border);
+  pointer-events: none; z-index: 10;
+}
+
+/* corner ornaments */
+.corner { position: absolute; width: 38px; height: 38px; z-index: 20; }
+.corner svg { width: 100%; height: 100%; }
+.c-tl { top: 2px; left: 2px; }
+.c-tr { top: 2px; right: 2px; transform: scaleX(-1); }
+.c-bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+.c-br { bottom: 2px; right: 2px; transform: scale(-1); }
+
+/* ── Header ── */
+.header {
+  position: relative; z-index: 5;
+  text-align: center;
+  padding: 38px 80px 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 8px; font-weight: 300;
+  letter-spacing: 0.65em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 34px; font-weight: 800;
+  color: var(--text); letter-spacing: 0.22em;
+  line-height: 1;
+}
+.title span {
+  font-family: 'Parisienne', cursive;
+  font-size: 18px; font-weight: 400;
+  color: var(--gold); letter-spacing: 0.04em;
+  margin-left: 10px; vertical-align: middle;
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 13px;
+  color: var(--text-dim); letter-spacing: 0.06em;
+  margin-top: 9px;
+}
+
+/* ── Slots row ── */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  position: relative; z-index: 5;
+  padding: 28px 26px 32px;
+  gap: 14px;
+}
+
+/* ── Individual slot ── */
+.slot {
+  background: var(--bg);
+  border: 1px solid var(--border-slot);
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 22px 10px 18px;
+  position: relative;
+  cursor: default;
+  transition: border-color 0.35s, background 0.35s, box-shadow 0.35s;
+}
+
+.slot:hover {
+  background: var(--bg-slot-h);
+  border-color: var(--gold);
+  box-shadow: 0 0 28px var(--gold-faint), inset 0 0 20px var(--gold-faint);
+}
+
+/* toi-et-moi slot slightly wider feel */
+.slot.toi { grid-column: span 1; }
+
+/* top accent line */
+.slot::before {
+  content: '';
+  position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.slot:hover::before { opacity: 1; }
+
+/* ── SVG silhouette area ── */
+.gem {
+  width: 72px; height: 72px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.gem svg {
+  filter: drop-shadow(0 0 6px var(--gold-faint));
+  transition: filter 0.35s;
+}
+.slot:hover .gem svg {
+  filter: drop-shadow(0 0 10px var(--gold-glow));
+}
+
+/* ── Cut name ── */
+.cut-name {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text); text-align: center;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.cut-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 7.5px; font-weight: 200;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); text-align: center;
+  margin-bottom: 12px;
+}
+
+/* divider */
+.slot-div {
+  width: 32px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-bottom: 12px; opacity: 0.6;
+}
+
+/* ── Bullets ── */
+.bullets { list-style: none; width: 100%; }
+.bullets li {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 8px; font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s;
+}
+.bullets li:last-child { border-bottom: none; }
+.slot:hover .bullets li { color: var(--text); }
+
+.bullets li .sym {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; color: var(--gold);
+  margin-right: 4px; font-style: normal;
+  vertical-align: middle;
+}
+
+/* ── Footer ── */
+.footer {
+  position: relative; z-index: 5;
+  border-top: 1px solid var(--border);
+  padding: 14px 80px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand {
+  font-family: 'Parisienne', cursive;
+  font-size: 16px; color: var(--gold);
+}
+.footer-note {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 7.5px; font-weight: 200;
+  letter-spacing: 0.35em; color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ── Glow animation on hover ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px var(--gold-faint), inset 0 0 14px var(--gold-faint); }
+  50%       { box-shadow: 0 0 32px rgba(184,146,42,0.22), inset 0 0 22px rgba(184,146,42,0.08); }
+}
+.slot:hover { animation: pulse-glow 2.8s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="document.body.classList.toggle('light-mode')">Light · Dark</button>
+
+<div class="box">
+
+  <!-- corner ornaments -->
+  <div class="corner c-tl"><svg viewBox="0 0 40 40" fill="none"><path d="M2 38 L2 2 L38 2" stroke="#B8922A" stroke-width="1.2"/><path d="M2 14 L14 2" stroke="#B8922A" stroke-width="0.6" opacity="0.5"/><circle cx="2" cy="2" r="2" fill="#B8922A"/></svg></div>
+  <div class="corner c-tr"><svg viewBox="0 0 40 40" fill="none"><path d="M2 38 L2 2 L38 2" stroke="#B8922A" stroke-width="1.2"/><path d="M2 14 L14 2" stroke="#B8922A" stroke-width="0.6" opacity="0.5"/><circle cx="2" cy="2" r="2" fill="#B8922A"/></svg></div>
+  <div class="corner c-bl"><svg viewBox="0 0 40 40" fill="none"><path d="M2 38 L2 2 L38 2" stroke="#B8922A" stroke-width="1.2"/><path d="M2 14 L14 2" stroke="#B8922A" stroke-width="0.6" opacity="0.5"/><circle cx="2" cy="2" r="2" fill="#B8922A"/></svg></div>
+  <div class="corner c-br"><svg viewBox="0 0 40 40" fill="none"><path d="M2 38 L2 2 L38 2" stroke="#B8922A" stroke-width="1.2"/><path d="M2 14 L14 2" stroke="#B8922A" stroke-width="0.6" opacity="0.5"/><circle cx="2" cy="2" r="2" fill="#B8922A"/></svg></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">Lab-grown &nbsp;·&nbsp; Rare Fancy Cuts &nbsp;·&nbsp; Exhibition Collection</div>
+    <div class="title">THE COLLECTION <span>by Rare Fancy Cuts</span></div>
+    <div class="subtitle">Seven rings. Six extraordinary cuts. Each one, a different way light moves.</div>
+  </div>
+
+  <!-- Slots -->
+  <div class="slots">
+
+    <!-- 1: Toi et Moi — Moval + Ashoka -->
+    <div class="slot toi">
+      <div class="gem">
+        <svg width="72" height="60" viewBox="0 0 72 60" fill="none">
+          <!-- Moval (left) -->
+          <ellipse cx="18" cy="30" rx="12" ry="19" stroke="#B8922A" stroke-width="1.2"/>
+          <ellipse cx="18" cy="30" rx="7.5" ry="13.5" stroke="#B8922A" stroke-width="0.5" opacity="0.5"/>
+          <line x1="18" y1="11" x2="18" y2="49" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="6" y1="30" x2="30" y2="30" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <!-- Ashoka (right) — elongated cushion -->
+          <rect x="34" y="12" width="28" height="36" rx="8" stroke="#B8922A" stroke-width="1.2"/>
+          <rect x="38" y="16" width="20" height="28" rx="5" stroke="#B8922A" stroke-width="0.5" opacity="0.5"/>
+          <line x1="48" y1="12" x2="48" y2="48" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="34" y1="30" x2="62" y2="30" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+        </svg>
+      </div>
+      <div class="cut-name">Toi et Moi</div>
+      <div class="cut-sub">Moval · Ashoka</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">◈</em>Two stones · One story</li>
+        <li><em class="sym">∞</em>Oval meets cushion</li>
+        <li><em class="sym">◆</em>Statement rare</li>
+      </ul>
+    </div>
+
+    <!-- 2: Moval -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="44" height="66" viewBox="0 0 44 66" fill="none">
+          <!-- outer moval: oval body with marquise-like pointed ends -->
+          <path d="M22 2 C10 8, 2 18, 2 33 C2 48, 10 58, 22 64 C34 58, 42 48, 42 33 C42 18, 34 8, 22 2 Z"
+                stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <!-- inner table -->
+          <path d="M22 10 C14 15, 8 23, 8 33 C8 43, 14 51, 22 56 C30 51, 36 43, 36 33 C36 23, 30 15, 22 10 Z"
+                stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- facet lines -->
+          <line x1="22" y1="2" x2="22" y2="64" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="2" y1="33" x2="42" y2="33" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="7" y1="15" x2="37" y2="51" stroke="#B8922A" stroke-width="0.3" opacity="0.25"/>
+          <line x1="37" y1="15" x2="7" y2="51" stroke="#B8922A" stroke-width="0.3" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="cut-name">Moval</div>
+      <div class="cut-sub">Old Mine Hybrid</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">◇</em>Oval × Marquise</li>
+        <li><em class="sym">✦</em>Antique soul</li>
+        <li><em class="sym">↔</em>Finger-elongating</li>
+      </ul>
+    </div>
+
+    <!-- 3: Portuguese #1 -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="66" height="66" viewBox="0 0 66 66" fill="none">
+          <!-- outer octagon -->
+          <polygon points="33,2 55,12 64,33 55,54 33,64 11,54 2,33 11,12"
+                   stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <!-- inner star-ring -->
+          <polygon points="33,10 50,19 57,33 50,47 33,56 16,47 9,33 16,19"
+                   stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- table circle -->
+          <circle cx="33" cy="33" r="10" stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- facet spokes (161-facet look) -->
+          <line x1="33" y1="2"  x2="33" y2="64" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="2"  y1="33" x2="64" y2="33" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="11" y1="12" x2="55" y2="54" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="55" y1="12" x2="11" y2="54" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <!-- extra facet lines for density -->
+          <line x1="33" y1="2"  x2="64" y2="33" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="64" y1="33" x2="33" y2="64" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="33" y1="64" x2="2"  y2="33" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="2"  y1="33" x2="33" y2="2"  stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+        </svg>
+      </div>
+      <div class="cut-name">Portuguese</div>
+      <div class="cut-sub">Ring No. 1</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">∞</em>Infinite fire</li>
+        <li><em class="sym">◎</em>161+ Facets</li>
+        <li><em class="sym">✦</em>1700s Portugal</li>
+      </ul>
+    </div>
+
+    <!-- 4: Portuguese #2 -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="66" height="66" viewBox="0 0 66 66" fill="none">
+          <polygon points="33,2 55,12 64,33 55,54 33,64 11,54 2,33 11,12"
+                   stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <polygon points="33,10 50,19 57,33 50,47 33,56 16,47 9,33 16,19"
+                   stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <circle cx="33" cy="33" r="10" stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <line x1="33" y1="2"  x2="33" y2="64" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="2"  y1="33" x2="64" y2="33" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="11" y1="12" x2="55" y2="54" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="55" y1="12" x2="11" y2="54" stroke="#B8922A" stroke-width="0.35" opacity="0.3"/>
+          <line x1="33" y1="2"  x2="64" y2="33" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="64" y1="33" x2="33" y2="64" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="33" y1="64" x2="2"  y2="33" stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+          <line x1="2"  y1="33" x2="33" y2="2"  stroke="#B8922A" stroke-width="0.25" opacity="0.18"/>
+        </svg>
+      </div>
+      <div class="cut-name">Portuguese</div>
+      <div class="cut-sub">Ring No. 2</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">∞</em>Infinite fire</li>
+        <li><em class="sym">◎</em>161+ Facets</li>
+        <li><em class="sym">✦</em>1700s Portugal</li>
+      </ul>
+    </div>
+
+    <!-- 5: Dutch Marquise -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="36" height="70" viewBox="0 0 36 70" fill="none">
+          <!-- outer marquise -->
+          <path d="M18 2 C28 14, 34 24, 34 35 C34 46, 28 56, 18 68 C8 56, 2 46, 2 35 C2 24, 8 14, 18 2 Z"
+                stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <!-- inner table -->
+          <path d="M18 12 C24 21, 28 28, 28 35 C28 42, 24 49, 18 58 C12 49, 8 42, 8 35 C8 28, 12 21, 18 12 Z"
+                stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- facets -->
+          <line x1="18" y1="2"  x2="18" y2="68" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="2"  y1="35" x2="34" y2="35" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="6"  y1="20" x2="30" y2="50" stroke="#B8922A" stroke-width="0.3" opacity="0.22"/>
+          <line x1="30" y1="20" x2="6"  y2="50" stroke="#B8922A" stroke-width="0.3" opacity="0.22"/>
+        </svg>
+      </div>
+      <div class="cut-name">Dutch Marquise</div>
+      <div class="cut-sub">Brilliant Cut</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">↔</em>Elongates the finger</li>
+        <li><em class="sym">◆</em>Dutch heritage</li>
+        <li><em class="sym">✧</em>Brilliant faceting</li>
+      </ul>
+    </div>
+
+    <!-- 6: Step Marquise -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="36" height="70" viewBox="0 0 36 70" fill="none">
+          <!-- outer marquise -->
+          <path d="M18 2 C28 14, 34 24, 34 35 C34 46, 28 56, 18 68 C8 56, 2 46, 2 35 C2 24, 8 14, 18 2 Z"
+                stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <!-- step-cut rings inside (concentric) -->
+          <path d="M18 10 C25 20, 30 27, 30 35 C30 43, 25 50, 18 60 C11 50, 6 43, 6 35 C6 27, 11 20, 18 10 Z"
+                stroke="#B8922A" stroke-width="0.6" fill="none" opacity="0.55"/>
+          <path d="M18 18 C23 26, 26 30, 26 35 C26 40, 23 44, 18 52 C13 44, 10 40, 10 35 C10 30, 13 26, 18 18 Z"
+                stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.45"/>
+          <path d="M18 26 C21 30, 22 33, 22 35 C22 37, 21 40, 18 44 C15 40, 14 37, 14 35 C14 33, 15 30, 18 26 Z"
+                stroke="#B8922A" stroke-width="0.4" fill="none" opacity="0.35"/>
+          <!-- horizontal step lines -->
+          <line x1="4"  y1="22" x2="32" y2="22" stroke="#B8922A" stroke-width="0.3" opacity="0.2"/>
+          <line x1="2"  y1="35" x2="34" y2="35" stroke="#B8922A" stroke-width="0.3" opacity="0.2"/>
+          <line x1="4"  y1="48" x2="32" y2="48" stroke="#B8922A" stroke-width="0.3" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="cut-name">Step Marquise</div>
+      <div class="cut-sub">Step Cut</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">≡</em>Hall of mirrors</li>
+        <li><em class="sym">□</em>Step-cut facets</li>
+        <li><em class="sym">◈</em>Architectural soul</li>
+      </ul>
+    </div>
+
+    <!-- 7: Heart -->
+    <div class="slot">
+      <div class="gem">
+        <svg width="66" height="62" viewBox="0 0 66 62" fill="none">
+          <!-- outer heart -->
+          <path d="M33 58 C33 58, 2 38, 2 20 C2 9, 10 2, 20 2 C26 2, 30 6, 33 10 C36 6, 40 2, 46 2 C56 2, 64 9, 64 20 C64 38, 33 58, 33 58 Z"
+                stroke="#B8922A" stroke-width="1.3" fill="none"/>
+          <!-- inner table -->
+          <path d="M33 48 C33 48, 10 32, 10 20 C10 13, 16 8, 22 8 C27 8, 30 11, 33 15 C36 11, 39 8, 44 8 C50 8, 56 13, 56 20 C56 32, 33 48, 33 48 Z"
+                stroke="#B8922A" stroke-width="0.5" fill="none" opacity="0.5"/>
+          <!-- facet lines -->
+          <line x1="33" y1="10" x2="33" y2="58" stroke="#B8922A" stroke-width="0.4" opacity="0.35"/>
+          <line x1="2"  y1="20" x2="64" y2="20" stroke="#B8922A" stroke-width="0.35" opacity="0.28"/>
+          <line x1="10" y1="10" x2="56" y2="40" stroke="#B8922A" stroke-width="0.3" opacity="0.22"/>
+          <line x1="56" y1="10" x2="10" y2="40" stroke="#B8922A" stroke-width="0.3" opacity="0.22"/>
+          <!-- cleft notch -->
+          <path d="M27 4 C29 2, 33 0, 33 0 C33 0, 37 2, 39 4"
+                stroke="#B8922A" stroke-width="0.6" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="cut-name">Heart</div>
+      <div class="cut-sub">Brilliant Cut</div>
+      <div class="slot-div"></div>
+      <ul class="bullets">
+        <li><em class="sym">♥</em>Ultimate romance</li>
+        <li><em class="sym">◎</em>56 Facets</li>
+        <li><em class="sym">✦</em>Symmetrical fire</li>
+      </ul>
+    </div>
+
+  </div><!-- /slots -->
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-brand">Rare Fancy Cuts</div>
+    <div class="footer-note">All stones lab-grown &nbsp;·&nbsp; IGI certified &nbsp;·&nbsp; Enquire within</div>
+    <div class="footer-note">Exhibition 2026</div>
+  </div>
+
+</div><!-- /box -->
+
+</body>
+</html>
